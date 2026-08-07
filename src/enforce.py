@@ -39,7 +39,7 @@ def get_dir_size(path: Path) -> int:
             if entry.is_dir(follow_symlinks=True):
                 total += get_dir_size(Path(entry.path))
             else:
-                total += entry.size
+                total += entry.stat().st_size
     except Exception:
         pass
     return total
